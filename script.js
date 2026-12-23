@@ -480,23 +480,31 @@ function renderCourses(courses, container) {
     const isFav = favs.includes(`${currentProvider}-${course.title}`);
     const detailUrl = `${window.location.pathname.includes('/providers/') ? '../' : ''}course.html?provider=${currentProvider}&course=${course.__idx != null ? course.__idx : idx}`;
 
+    const safeTitle = escapeHtml(course.title);
+    const safeDesc = escapeHtml(course.description);
+    const safeUrl = escapeHtml(course.url);
+    const safeCategory = escapeHtml(course.category);
+    const safeDuration = escapeHtml(course.duration);
+    const safeDifficulty = escapeHtml(course.difficulty);
+    const safeId = escapeHtml(`${currentProvider}-${course.title}`);
+
     card.innerHTML = `
-      <h3 class="course-title"><a href="${detailUrl}" class="course-title-link" data-transition>${course.title}</a></h3>
+      <h3 class="course-title"><a href="${detailUrl}" class="course-title-link" data-transition>${safeTitle}</a></h3>
       <span class="pricing-badge ${course.pricing === 'free' ? 'badge-free' : 'badge-paid'}">${course.pricing === 'free' ? 'Free' : 'Paid'}</span>
-      <p class="course-desc">${course.description}</p>
+      <p class="course-desc">${safeDesc}</p>
       <div class="course-tags">
-        <span class="course-tag tag-difficulty">${course.difficulty}</span>
+        <span class="course-tag tag-difficulty">${safeDifficulty}</span>
         <span class="course-tag ${certTag}">${certText}</span>
-        <span class="course-tag tag-duration">${course.duration}</span>
-        <span class="course-tag tag-category">${course.category}</span>
+        <span class="course-tag tag-duration">${safeDuration}</span>
+        <span class="course-tag tag-category">${safeCategory}</span>
       </div>
       <div class="course-footer">
-        <a href="${course.url}" target="_blank" rel="noopener noreferrer" class="course-btn">Visit course</a>
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="course-btn">Visit course</a>
         <div style="display:flex;gap:0.5rem;align-items:center">
-          <button class="share-btn" data-url="${course.url}" data-title="${course.title}" aria-label="Share">
+          <button class="share-btn" data-url="${safeUrl}" data-title="${safeTitle}" aria-label="Share">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
-          <button class="fav-btn ${isFav ? 'active' : ''}" data-id="${currentProvider}-${course.title}" aria-label="Bookmark">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}</button>
+          <button class="fav-btn ${isFav ? 'active' : ''}" data-id="${safeId}" aria-label="Bookmark">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}</button>
         </div>
       </div>`;
 
@@ -934,41 +942,49 @@ function initCourseDetail() {
 
   const certText = course.certification ? 'Certificate' : 'No certificate';
   const certTag = course.certification ? 'tag-certification' : 'tag-duration';
+  const safeTitle = escapeHtml(course.title);
+  const safeDesc = escapeHtml(course.description);
+  const safeProvider = escapeHtml(provider.name);
+  const safeColor = escapeHtml(provider.color);
+  const safeUrl = escapeHtml(course.url);
+  const safeDifficulty = escapeHtml(course.difficulty);
+  const safeDuration = escapeHtml(course.duration);
+  const safeCategory = escapeHtml(course.category);
 
   container.innerHTML = `
     <nav class="detail-breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Home</a><span>/</span>
-      <a href="providers/${providerId}.html">${provider.name}</a><span>/</span>
+      <a href="providers/${escapeHtml(providerId)}.html">${safeProvider}</a><span>/</span>
       <span>Course</span>
     </nav>
-    <article class="detail-card" style="--accent:${provider.color}">
+    <article class="detail-card" style="--accent:${safeColor}">
       <div class="detail-main">
         <div class="detail-header">
           <div class="detail-provider">
-            <span class="detail-provider-badge">${provider.name}</span>
+            <span class="detail-provider-badge">${safeProvider}</span>
           </div>
-          <h1 class="detail-title">${course.title}</h1>
+          <h1 class="detail-title">${safeTitle}</h1>
           <div class="detail-topics">
             <span class="pricing-badge ${course.pricing === 'free' ? 'badge-free' : 'badge-paid'}">${course.pricing === 'free' ? 'Free' : 'Paid'}</span>
             <span class="course-tag ${certTag}">${certText}</span>
           </div>
         </div>
-        <p class="detail-desc">${course.description}</p>
+        <p class="detail-desc">${safeDesc}</p>
         <div class="detail-facts">
-          <div class="detail-fact"><span>Level</span><strong>${course.difficulty}</strong></div>
-          <div class="detail-fact"><span>Duration</span><strong>${course.duration}</strong></div>
-          <div class="detail-fact"><span>Category</span><strong>${course.category}</strong></div>
+          <div class="detail-fact"><span>Level</span><strong>${safeDifficulty}</strong></div>
+          <div class="detail-fact"><span>Duration</span><strong>${safeDuration}</strong></div>
+          <div class="detail-fact"><span>Category</span><strong>${safeCategory}</strong></div>
         </div>
-        <a href="providers/${providerId}.html" class="detail-back" data-transition>← Back to ${provider.name}</a>
+        <a href="providers/${escapeHtml(providerId)}.html" class="detail-back" data-transition>← Back to ${safeProvider}</a>
       </div>
       <aside class="detail-aside">
         <div class="detail-cta-card">
           <span class="eyebrow">Start learning</span>
           <h2>Ready when you are.</h2>
           <p>This course opens directly on ${provider.name}. Continue on their official platform at your own pace.</p>
-          <a href="${course.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit course <span aria-hidden="true">↗</span></a>
-          <button class="fav-btn detail-fav ${isFav ? 'active' : ''}" data-id="${providerId}-${course.title}" aria-label="Bookmark">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}<span>${isFav ? 'Bookmarked' : 'Bookmark'}</span></button>
-          <div class="detail-cta-note">Official provider link. Pricing, availability, and certificates are managed by ${provider.name}.</div>
+          <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit course <span aria-hidden="true">↗</span></a>
+          <button class="fav-btn detail-fav ${isFav ? 'active' : ''}" data-id="${escapeHtml(`${providerId}-${course.title}`)}" aria-label="Bookmark">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}<span>${isFav ? 'Bookmarked' : 'Bookmark'}</span></button>
+          <div class="detail-cta-note">Official provider link. Pricing, availability, and certificates are managed by ${safeProvider}.</div>
         </div>
       </aside>
     </article>`;
@@ -1019,20 +1035,30 @@ function renderBookmarkedCourses() {
     const certTag = course.certification ? 'tag-certification' : 'tag-duration';
     const detailUrl = `${window.location.pathname.includes('/providers/') ? '../' : ''}course.html?provider=${provider.id}&course=${idx}`;
 
+    const safeTitle = escapeHtml(course.title);
+    const safeDesc = escapeHtml(course.description);
+    const safeUrl = escapeHtml(course.url);
+    const safeCategory = escapeHtml(course.category);
+    const safeDuration = escapeHtml(course.duration);
+    const safeDifficulty = escapeHtml(course.difficulty);
+    const safeId = escapeHtml(item.id);
+    const safeProviderName = escapeHtml(provider.name);
+    const safeColor = escapeHtml(provider.color);
+
     card.innerHTML = `
-      <div class="course-provider-badge" style="color:${provider.color};font-size:0.75rem;font-weight:600;margin-bottom:0.5rem">${provider.name}</div>
-      <h3 class="course-title"><a href="${detailUrl}" class="course-title-link" data-transition>${course.title}</a></h3>
+      <div class="course-provider-badge" style="color:${safeColor};font-size:0.75rem;font-weight:600;margin-bottom:0.5rem">${safeProviderName}</div>
+      <h3 class="course-title"><a href="${detailUrl}" class="course-title-link" data-transition>${safeTitle}</a></h3>
       <span class="pricing-badge ${course.pricing === 'free' ? 'badge-free' : 'badge-paid'}">${course.pricing === 'free' ? 'Free' : 'Paid'}</span>
-      <p class="course-desc">${course.description}</p>
+      <p class="course-desc">${safeDesc}</p>
       <div class="course-tags">
-        <span class="course-tag tag-difficulty">${course.difficulty}</span>
+        <span class="course-tag tag-difficulty">${safeDifficulty}</span>
         <span class="course-tag ${certTag}">${certText}</span>
-        <span class="course-tag tag-duration">${course.duration}</span>
-        <span class="course-tag tag-category">${course.category}</span>
+        <span class="course-tag tag-duration">${safeDuration}</span>
+        <span class="course-tag tag-category">${safeCategory}</span>
       </div>
       <div class="course-footer">
-        <a href="${course.url}" target="_blank" rel="noopener noreferrer" class="course-btn">Visit course</a>
-        <button class="fav-btn active" data-id="${item.id}" aria-label="Remove bookmark">${SVG_HEART_FILLED}</button>
+        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="course-btn">Visit course</a>
+        <button class="fav-btn active" data-id="${safeId}" aria-label="Remove bookmark">${SVG_HEART_FILLED}</button>
       </div>`;
 
     container.appendChild(card);
@@ -1080,10 +1106,10 @@ function renderHistory() {
     card.style.setProperty('--accent', provider.color);
     card.innerHTML = `
       <div class="history-card-top">
-        <span class="history-provider" style="color:${provider.color}">${provider.name}</span>
+        <span class="history-provider" style="color:${escapeHtml(provider.color)}">${escapeHtml(provider.name)}</span>
         <span class="history-time">${timeAgo(item.timestamp)}</span>
       </div>
-      <h4 class="history-title">${course.title}</h4>
+      <h4 class="history-title">${escapeHtml(course.title)}</h4>
     `;
     container.appendChild(card);
   });
@@ -1152,18 +1178,18 @@ function renderSimilarCourses() {
     const certTag = course.certification ? 'tag-certification' : 'tag-duration';
 
     card.innerHTML = `
-      <div class="course-provider-badge" style="color:${provider.color};font-size:0.75rem;font-weight:600;margin-bottom:0.5rem">${provider.name}</div>
-      <h3 class="course-title"><a href="${detailUrl}" class="course-title-link" data-transition>${course.title}</a></h3>
+      <div class="course-provider-badge" style="color:${escapeHtml(provider.color)};font-size:0.75rem;font-weight:600;margin-bottom:0.5rem">${escapeHtml(provider.name)}</div>
+      <h3 class="course-title"><a href="${detailUrl}" class="course-title-link" data-transition>${escapeHtml(course.title)}</a></h3>
       <span class="pricing-badge ${course.pricing === 'free' ? 'badge-free' : 'badge-paid'}">${course.pricing === 'free' ? 'Free' : 'Paid'}</span>
-      <p class="course-desc">${course.description}</p>
+      <p class="course-desc">${escapeHtml(course.description)}</p>
       <div class="course-tags">
-        <span class="course-tag tag-difficulty">${course.difficulty}</span>
+        <span class="course-tag tag-difficulty">${escapeHtml(course.difficulty)}</span>
         <span class="course-tag ${certTag}">${certText}</span>
-        <span class="course-tag tag-duration">${course.duration}</span>
-        <span class="course-tag tag-category">${course.category}</span>
+        <span class="course-tag tag-duration">${escapeHtml(course.duration)}</span>
+        <span class="course-tag tag-category">${escapeHtml(course.category)}</span>
       </div>
       <div class="course-footer">
-        <a href="${course.url}" target="_blank" rel="noopener noreferrer" class="course-btn">Visit course</a>
+        <a href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer" class="course-btn">Visit course</a>
       </div>`;
 
     grid.appendChild(card);
@@ -1270,15 +1296,15 @@ function initGlobalSearch() {
     focusIdx = -1;
     results.innerHTML = currentResults.map((item, i) => {
       const base = window.location.pathname.includes('/providers/') ? '../' : '';
-      const url = `${base}course.html?provider=${item.provider.id}&course=${item.idx}`;
+      const url = `${base}course.html?provider=${encodeURIComponent(item.provider.id)}&course=${item.idx}`;
       return `
         <a href="${url}" class="search-result-item" data-idx="${i}" data-transition>
-          <span class="search-result-provider" style="color:${item.provider.color};border-color:${item.provider.color}30">${item.provider.name}</span>
+          <span class="search-result-provider" style="color:${escapeHtml(item.provider.color)};border-color:${escapeHtml(item.provider.color)}30">${escapeHtml(item.provider.name)}</span>
           <div class="search-result-info">
-            <div class="search-result-title">${item.course.title}</div>
+            <div class="search-result-title">${escapeHtml(item.course.title)}</div>
             <div class="search-result-meta">
-              <span>${item.course.difficulty}</span>
-              <span>${item.course.duration}</span>
+              <span>${escapeHtml(item.course.difficulty)}</span>
+              <span>${escapeHtml(item.course.duration)}</span>
               <span>${item.course.pricing === 'free' ? 'Free' : 'Paid'}</span>
             </div>
           </div>
