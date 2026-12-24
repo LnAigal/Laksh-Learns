@@ -77,6 +77,16 @@
           "category": "Computer Science",
           "url": "https://www.geeksforgeeks.org/courses/gfg-160-series",
           "pricing": "free"
+        },
+        {
+          "title": "Data Structures and Algorithms in Python",
+          "description": "Learn core data structures and algorithms in Python with practice problems covering arrays, trees, graphs, and sorting.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "Self-paced",
+          "category": "Computer Science",
+          "url": "https://www.geeksforgeeks.org/courses/data-structures-and-algorithms-in-python-free",
+          "pricing": "free"
         }
       ]
     },
@@ -517,6 +527,26 @@
           "category": "Web Development",
           "url": "https://www.coursera.org/learn/react-basics",
           "pricing": "paid"
+        },
+        {
+          "title": "Introduction to Front-End Development",
+          "description": "Learn the fundamentals of front-end development, web technologies, HTML, CSS, and modern UI frameworks with Meta experts.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "18 hours",
+          "category": "Web Development",
+          "url": "https://www.coursera.org/learn/introduction-to-front-end-development",
+          "pricing": "free"
+        },
+        {
+          "title": "Introduction to Back-End Development",
+          "description": "Explore back-end development basics including servers, databases, APIs, Python, and the Django web framework.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "18 hours",
+          "category": "Web Development",
+          "url": "https://www.coursera.org/learn/introduction-to-back-end-development",
+          "pricing": "free"
         }
       ]
     },
@@ -677,6 +707,26 @@
           "category": "Cloud Computing",
           "url": "https://www.coursera.org/learn/ai-infrastructure-operations-fundamentals",
           "pricing": "paid"
+        },
+        {
+          "title": "Fundamentals of Deep Learning",
+          "description": "Learn deep learning fundamentals, neural network training, computer vision, and model deployment with hands-on NVIDIA labs.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "8 hours",
+          "category": "AI & ML",
+          "url": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-01+V1",
+          "pricing": "free"
+        },
+        {
+          "title": "AI in the Data Center",
+          "description": "Understand AI workloads, GPU acceleration, and how AI is deployed and scaled in modern data center environments.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "2 hours",
+          "category": "AI & ML",
+          "url": "https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+S-AC-01+V1",
+          "pricing": "free"
         }
       ]
     },
@@ -697,6 +747,26 @@
           "category": "AI & ML",
           "url": "https://www.coursera.org/learn/ai-for-everyone",
           "pricing": "paid"
+        },
+        {
+          "title": "Python for Everybody",
+          "description": "Learn Python programming from scratch with Dr. Chuck. Covers variables, loops, functions, data structures, and working with data.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "2 months",
+          "category": "Programming",
+          "url": "https://www.coursera.org/learn/python",
+          "pricing": "free"
+        },
+        {
+          "title": "Learning How to Learn",
+          "description": "Powerful mental tools to help you master tough subjects, improve memory, beat procrastination, and learn more effectively.",
+          "difficulty": "Beginner",
+          "certification": true,
+          "duration": "15 hours",
+          "category": "Personal Development",
+          "url": "https://www.coursera.org/learn/learning-how-to-learn",
+          "pricing": "free"
         }
       ]
     },
@@ -1713,9 +1783,9 @@
   ],
   "stats": {
     "totalProviders": 16,
-    "totalCourses": 155,
-    "totalCertifications": 116,
-    "totalFree": 127,
+    "totalCourses": 162,
+    "totalCertifications": 123,
+    "totalFree": 134,
     "totalPaid": 28
   }
 }
